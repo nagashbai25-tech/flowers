@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}New card · Bloom Letters{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/create.js') }}" defer></script>{% endblock %}
+{% block content %}
+<h1 class="script">A new letter</h1>
+<form id="card-form" class="sheet letter-form" novalidate>
+  <label>To
+    <input name="recipient_name" maxlength="60" required placeholder="Sophia">
+  </label>
+  <label>Your message
+    <textarea name="message" rows="8" maxlength="2000" required placeholder="Dear…"></textarea>
+    <span class="counter muted small"><span id="count">0</span> / 2000</span>
+  </label>
+  <label>Signed
+    <input name="signature" maxlength="60" placeholder="With love, …">
+  </label>
+  <fieldset class="styles">
+    <legend>Style</legend>
+    {% for style in styles %}
+    <label class="style-option">
+      <input type="radio" name="style" value="{{ style }}" {% if loop.first %}checked{% endif %}>
+      <span class="swatch swatch-{{ style }}"></span>
+      <span>{{ style|capitalize }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <input type="hidden" name="flower" value="tulip">
+  <p class="error" role="alert" hidden></p>
+  <button type="submit" class="primary">Create card</button>
+</form>
+
+<section id="result" class="sheet" hidden>
+  <h2 class="script">Your card is ready</h2>
+  <p>Anyone with this link can open the card:</p>
+  <div class="share">
+    <input id="share-url" readonly>
+    <button type="button" class="button" id="copy-link">Copy</button>
+    <a class="button primary" id="open-link" target="_blank" rel="noopener">Open</a>
+  </div>
+  <p><a href="{{ url_for('web.dashboard') }}">Back to your letters</a></p>
+</section>
+{% endblock %}
