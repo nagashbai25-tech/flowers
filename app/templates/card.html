@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A card for you - Bloom Letters</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <canvas id="flower"></canvas>
+
+  <main id="card" class="letter" data-token="{{ token }}">
+    <h1 id="card-name"></h1>
+    <p id="card-message"></p>
+  </main>
+
+  <script src="{{ url_for('static', filename='flower/tulip.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/card.js') }}"></script>
+</body>
+</html>
