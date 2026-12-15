@@ -1,0 +1,1 @@
+TulipFlower.mount(document.getElementById('flower'));
