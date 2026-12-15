@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New card - Bloom Letters</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page">
+  <main class="panel">
+    <h1>Write a card</h1>
+
+    <label for="name">Recipient name</label>
+    <input id="name" type="text" maxlength="30" autocomplete="off">
+
+    <label for="message">Message</label>
+    <textarea id="message" rows="6" maxlength="200"></textarea>
+
+    <button id="send" type="button">Create card</button>
+
+    <p id="error" class="error" hidden></p>
+
+    <div id="result" hidden>
+      <p>Your card is ready. Send this link:</p>
+      <a id="link" href="#"></a>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/new.js') }}"></script>
+</body>
+</html>

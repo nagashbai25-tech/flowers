@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request ,jsonify
+from flask import Flask, render_template, request, jsonify, abort
 import secrets 
 from datetime import datetime, timezone 
 cards = {}
@@ -50,3 +50,4 @@ def new_card_page():
 def card_page(token):
     if token not in cards: 
         abort(404)
+    return render_template("card.html", token=token)
