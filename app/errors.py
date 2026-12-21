@@ -5,10 +5,10 @@ class AppError(Exception):
         super().__init__(message)
         self.message = message
 
-class validError(appError):
+class validError(AppError):
     status_code = 400
 
 
-class notfoundErrror(appError):
+class notfoundErrror(AppError):
     status_code = 300
     
