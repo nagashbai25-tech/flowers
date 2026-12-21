@@ -41,6 +41,7 @@ def get_cards(token):
     if card is None: 
         return jsonify(error="card not found"), 404
     return jsonify(card=card)
+
 @app.get("/new")
 def new_card_page(): 
     return render_template("new.html")

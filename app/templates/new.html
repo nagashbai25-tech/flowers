@@ -20,7 +20,7 @@
 
     <p id="error" class="error" hidden></p>
 
-    <div id="result" hidden>
+    <div id="result" hidden>   // textContent, not innerHTML: safe against XSS
       <p>Your card is ready. Send this link:</p>
       <a id="link" href="#"></a>
     </div>

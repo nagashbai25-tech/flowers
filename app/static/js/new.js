@@ -6,7 +6,7 @@ const resultBox = document.getElementById('result');
 const link = document.getElementById('link');
 
 function showError(text) {
-  errorBox.textContent = text;   // textContent, not innerHTML: safe against XSS
+  errorBox.textContent = text;
   errorBox.hidden = false;
   resultBox.hidden = true;
 }
